@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card custom-card shadow-lg p-4">
+
+    <h2 class="text-center mb-4 fw-bold">Login</h2>
+
+<form id="loginForm">
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-control" id="loginEmail" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" class="form-control" required>
+  </div>
+
+  <div id="loginMessage" class="mb-3 text-center fw-semibold"></div>
+
+  <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+</form>
+
+
+    <p class="text-center">
+      Don't have an account?
+      <a href="register.html" class="fw-semibold">Register here</a>
+    </p>
+
+    <hr>
+
+    <h6 class="fw-bold">Registered Accounts:</h6>
+    <ul id="accountList" class="small"></ul>
+
+  </div>
+</div>
+
+<script>
+function loadUsers() {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const list = document.getElementById("accountList");
+    list.innerHTML = "";
+
+    users.forEach(user => {
+        const li = document.createElement("li");
+        li.textContent = user.name + " (" + user.email + ")";
+        list.appendChild(li);
+    });
+}
+
+loadUsers();
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const message = document.getElementById("loginMessage");
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const foundUser = users.find(user => user.email === email);
+
+    if (foundUser) {
+        message.textContent = "Login Successful!";
+        message.style.color = "green";
+    } else {
+        message.textContent = "Error: Account not registered.";
+        message.style.color = "red";
+    }
+});
+</script>
+
+
+</body>
+</html>

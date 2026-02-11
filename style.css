@@ -1,0 +1,45 @@
+/* ===== Background ===== */
+body {
+    background: linear-gradient(135deg, #dfe4ea, #c8d0d9);
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== Card Styling ===== */
+.custom-card {
+    width: 100%;
+    max-width: 380px;   /* smaller width */
+    border-radius: 15px;
+    border: 1px solid #d0d7de;  /* visible edge */
+    background: #ffffff;
+}
+
+/* ===== Title ===== */
+h2 {
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #1f2d3d;
+}
+
+/* ===== Make BOTH buttons grey ===== */
+.btn-primary,
+.btn-success {
+    background: linear-gradient(135deg, #2f3542, #57606f);
+    border: none;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    opacity: 0.9;
+}
+
+/* ===== Smaller spacing for register form ===== */
+form .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+/* Slightly smaller inputs */
+.form-control,
+.form-select {
+    padding: 8px 10px;
+    font-size: 14px;
+}
